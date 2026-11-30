@@ -3,50 +3,50 @@ import matplotlib.pyplot as plt
 from statsmodels.nonparametric.smoothers_lowess import lowess
 
 
-reads = pd.read_parquet("../../detect-test/FBG84466_pass_barcode11_7adce89a_00000000_0_reads.parquet")
+reads = pd.read_parquet("../../detect-test/FBG84466_pass_barcode14_7adce89a_00000000_0_reads.parquet")
 
-# edu_reads = reads[
-#     reads["EdU_%"] > 20
-# ]
+edu_reads = reads[
+    reads["EdU_%"] > 20
+]
 
-# print(edu_reads)
-
-
-# print("number of reads with EdU_% > 20: ", len(edu_reads))
-# #print(len(edu_reads))
-
-# print(edu_reads.head())
-
-# print("20 most EdU enriched reads:")
-
-# top_edu = reads.nlargest(20, "EdU_%")
-
-# print(top_edu[["read_id", "EdU_%", "BrdU_%"]])
+print(edu_reads)
 
 
-# brdu_reads = reads[
-#     reads["BrdU_%"] > 20
-# ]
+print("number of reads with EdU_% > 20: ", len(edu_reads))
+print(len(edu_reads))
 
-# print(brdu_reads)
-# print(brdu_reads)
+print(edu_reads.head())
 
-# print("number of reads with BrdU_% > 20: ", len(brdu_reads))
-# #print(len(brdu_reads))
+print("20 most EdU enriched reads:")
 
-# print(brdu_reads.head())
+top_edu = reads.nlargest(20, "EdU_%")
 
-# print("20 most BrdU enriched reads:")
-
-# top_brdu = reads.nlargest(20, "BrdU_%")
-
-# print(top_brdu[["read_id", "EdU_%", "BrdU_%"]])
+print(top_edu[["read_id", "EdU_%", "BrdU_%"]])
 
 
+brdu_reads = reads[
+    reads["BrdU_%"] > 20
+]
+
+print(brdu_reads)
 
 
-# read_id = top_edu.iloc[0]["read_id"]
-# print(read_id)
+print("number of reads with BrdU_% > 20: ", len(brdu_reads))
+print(len(brdu_reads))
+
+print(brdu_reads.head())
+
+print("20 most BrdU enriched reads:")
+
+top_brdu = reads.nlargest(20, "BrdU_%")
+
+print(top_brdu[["read_id", "EdU_%", "BrdU_%"]])
+
+
+
+
+read_id = top_edu.iloc[0]["read_id"]
+print(read_id)
 
 
 print("DESCRIBTION OF EdU_% COLUMNS")
@@ -57,16 +57,33 @@ print(reads["BrdU_%"].describe())
 
 
 signal = pd.read_parquet(
-    "../../detect-test/FBG84466_pass_barcode11_7adce89a_00000000_0_signal.parquet"
+    "../../detect-test/FBG84466_pass_barcode14_7adce89a_00000000_0_signal.parquet"
 )
 
-read_id="d1b27746-354e-4b67-9fc1-da412e64a63b"
+read_id="de0511fc-2236-485d-be94-20b2fcb4c11a"
 
 read = reads[
     reads["read_id"] == read_id
 ]
 
-print(read)
+read_info = reads.loc[
+    reads["read_id"] == read_id,
+    [
+        "read_id",
+        "chromosome",
+        "total_T",
+        "EdU_sites",
+        "BrdU_sites",
+        "EdU_%",
+        "BrdU_%",
+        "mapping_quality"
+    ]
+]
+
+# print(read_info.T)
+
+
+# print(read)
 
 
 read_signal = signal[

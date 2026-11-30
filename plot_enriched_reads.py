@@ -3,11 +3,11 @@ import matplotlib.pyplot as plt
 
 # Load tables
 reads = pd.read_parquet(
-    "../../detect-test/FBG84466_pass_barcode14_7adce89a_00000000_0_reads.parquet"
+    "../../detect-test/FBG84466_pass_barcode11_7adce89a_00000000_0_reads.parquet"
 )
 
 signal = pd.read_parquet(
-    "../../detect-test/FBG84466_pass_barcode14_7adce89a_00000000_0_signal.parquet"
+    "../../detect-test/FBG84466_pass_barcode11_7adce89a_00000000_0_signal.parquet"
 )
 
 # Select top 20 EdU-enriched reads
@@ -66,7 +66,7 @@ for i, (_, row) in enumerate(top_brdu.iterrows()):
 plt.tight_layout()
 
 plt.savefig(
-    "../../detect-test/top20_brdu_reads.png",
+    "../../detect-test/top20_brdu_reads_11.png",
     dpi=300,
     bbox_inches="tight"
 )
