@@ -43,7 +43,7 @@ for i, (_, row) in enumerate(top_brdu.iterrows()):
         read_signal["T_index"],
         read_signal["EdU_P"],
         s=2,
-        color="red",
+        color="blue",
         alpha=0.6,
         label="EdU"
     )
@@ -52,7 +52,7 @@ for i, (_, row) in enumerate(top_brdu.iterrows()):
         read_signal["T_index"],
         read_signal["BrdU_P"],
         s=2,
-        color="blue",
+        color="red",
         alpha=0.6,
         label="BrdU"
     )
@@ -66,7 +66,7 @@ for i, (_, row) in enumerate(top_brdu.iterrows()):
 plt.tight_layout()
 
 plt.savefig(
-    "top20_edu_reads.png",
+    "../../detect-test/top20_brdu_reads.png",
     dpi=300,
     bbox_inches="tight"
 )
